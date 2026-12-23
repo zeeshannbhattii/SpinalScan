@@ -3,6 +3,7 @@ SpinalScan — Spine & Lumbar Problem Classification
 A deep learning-based medical imaging platform for classifying spine X-ray images and lumbar spine MRI scans using transfer learning neural network architectures.
 
 Live Demo
+
 Spinal Scan Live: https://spinal-scan.vercel.app/
 
 Overview

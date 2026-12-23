@@ -1,150 +1,73 @@
-# SpinalScan — Spine & Lumbar Problem Classification
+SpinalScan — Spine & Lumbar Problem Classification
 
-A deep learning-based medical imaging project for classifying **spine X-ray images** and **lumbar spine MRI scans** using pre-trained neural network models.
+A deep learning-based medical imaging platform for classifying spine X-ray images and lumbar spine MRI scans using transfer learning neural network architectures.
 
-## Overview
+Live Demo
+Spinal Scan Live: https://spinal-scan.vercel.app/
 
-This project uses **Deep Learning and Computer Vision** techniques to analyze spinal medical images and classify common spine and lumbar conditions.
+Overview
 
-The project includes two classification tasks:
+SpinalScan combines Deep Learning, Computer Vision, and Transfer Learning to analyze spinal diagnostic imagery and classify common spine and lumbar conditions with calibrated class-wise confidence scores.
 
-* **Spine X-Ray Classification**
-* **Lumbar Spine MRI Classification**
+The project integrates two core diagnostic pipelines:
 
-The models provide predicted classes along with confidence scores for the analyzed image.
+Spine X-Ray Classification
+Lumbar Spine MRI Classification
 
-## Classification Tasks
+Each model processes input medical scans through standardized preprocessing and outputs the predicted spinal condition alongside probability distributions for all target classes.
 
-### Spine X-Ray
+Core Modules
+Spine X-Ray Classification
 
-The spine X-ray model classifies images into:
+Powered by MobileNetV2, trained via transfer learning to analyze vertebral X-ray radiographs and classify scans into:
 
-* Normal
-* Scoliosis
-* Spondylolisthesis
+Normal — Healthy spinal alignment without structural deformity
+Scoliosis — Lateral curvature of the spine
+Spondylolisthesis — Anterior or posterior vertebral displacement
+Lumbar Spine MRI Classification
 
-### Lumbar Spine MRI
+Powered by EfficientNet, fine-tuned on lumbar magnetic resonance imaging scans to classify conditions into:
 
-The lumbar MRI model classifies images into:
+Normal — Unremarkable lumbar disc and canal anatomy
+Disc Herniation — Intervertebral disc protrusion or extrusion
+Spinal Stenosis — Narrowing of the spinal canal
+Evaluation & External Inference Engine
 
-* Normal
-* Disc Herniation
-* Spinal Stenosis
+Evaluates trained classifiers and runs inference on unseen external medical images, generating:
 
-## Key Features
+Training and validation accuracy/loss curves
+Confusion matrices and full precision/recall/F1 classification reports
+External scan predictions with formatted percentage confidence scores
+Key Features
+Dual-modality spinal imaging pipeline supporting both X-Ray and MRI scans
+Automated image preprocessing, resizing, normalization, and data augmentation
+Transfer learning using pre-trained MobileNetV2 and EfficientNet backbones
+Comprehensive performance evaluation (accuracy, loss, confusion matrix, classification report)
+External image inference with multi-class confidence scores
+Saved .keras model weights for reproducible inference
+Technologies & Deep Learning Models
+Deep Learning & Frameworks: Python, TensorFlow, Keras
+Transfer Learning Backbones: MobileNetV2 (Spine X-Ray), EfficientNet (Lumbar MRI)
+Data Processing & Evaluation: NumPy, Pandas, Scikit-learn
+Visualization: Matplotlib, Seaborn
+Development Environment: Kaggle Notebook
+Datasets & Diagnostic Classes
 
-* Image preprocessing and normalization
-* Data augmentation
-* Transfer learning
-* Spine X-ray classification
-* Lumbar MRI classification
-* Model training and validation
-* Accuracy and loss analysis
-* Confusion matrix evaluation
-* External image prediction
-* Prediction confidence scores
+The models were developed and validated using medical imaging datasets hosted on Kaggle:
 
-## Technologies Used
+Spine X-Ray Dataset (The Vertebrae X-ray Images) — Normal, Scoliosis, Spondylolisthesis
+Lumbar Spine MRI Dataset — Normal, Disc Herniation, Spinal Stenosis
 
-* Python
-* TensorFlow
-* Keras
-* NumPy
-* Pandas
-* Matplotlib
-* Seaborn
-* Scikit-learn
-* Kaggle Notebook
-* CNN / Transfer Learning
+Note: Raw datasets are not included in this repository. All training and validation workflows were executed within the Kaggle dataset environment.
 
-## Models
-
-The project uses deep learning classification models based on transfer learning.
-
-### Spine X-Ray Model
-
-**MobileNetV2**
-
-Used for classifying spine X-ray images into Normal, Scoliosis, and Spondylolisthesis.
-
-### Lumbar MRI Model
-
-**EfficientNet**
-
-Used for classifying lumbar MRI images into Normal, Disc Herniation, and Spinal Stenosis.
-
-## Dataset
-
-The project was developed using medical imaging datasets available through **Kaggle**.
-
-### Spine X-Ray Dataset
-
-**The Vertebrae X-ray Images**
-
-Classes used:
-
-```text
-Normal
-Scoliosis
-Spondylolisthesis
-```
-
-### Lumbar MRI Dataset
-
-A lumbar spine MRI dataset was used for classification of:
-
-```text
-Normal
-Disc Herniation
-Spinal Stenosis
-```
-
-> **Note:** The datasets are not included in this repository. The models and notebooks were developed using the Kaggle dataset environment.
-
-## Results
-
-The trained models are evaluated using:
-
-* Training accuracy
-* Validation accuracy
-* Training and validation loss
-* Confusion matrix
-* Classification report
-* External image predictions
-
-Example prediction output:
-
-```text
+Sample Output Summary
+text
 Predicted Condition: Scoliosis
-
-Normal:           2.10%
-Scoliosis:       94.20%
-Spondylolisthesis: 3.70%
-```
-
-## How to Run
-
-### Kaggle Notebook
-
-1. Open the project notebook in Kaggle.
-2. Add the required dataset to the notebook.
-3. Update the dataset path if necessary.
-4. Run the notebook cells sequentially.
-5. Upload or provide an external image for prediction.
-
-### Local Environment
-
-Install the required dependencies:
-
-```bash
-pip install tensorflow keras numpy pandas matplotlib seaborn scikit-learn
-```
-
-Then open the project notebook and run the training and prediction sections.
-
-## Project Structure
-
-```text
+Normal:             2.10%
+Scoliosis:         94.20%
+Spondylolisthesis:  3.70%
+Project Structure
+text
 SpinalScan/
 ├── spine_xray_classification.ipynb
 ├── lumbar_mri_classification.ipynb
@@ -155,8 +78,6 @@ SpinalScan/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-```
+Disclaimer
 
-## Disclaimer
-
-This project is developed for **educational and research purposes**. The predictions generated by the models should not be considered a medical diagnosis. Clinical interpretation should be performed by qualified healthcare professionals.
+This project is developed for educational and research purposes only. The predictions generated by the deep learning models should not be considered a medical diagnosis. Clinical interpretation and medical decisions must be performed by qualified healthcare professionals.

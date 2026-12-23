@@ -1,74 +1,84 @@
-SpinalScan — Spine & Lumbar Problem Classification
+# SpinalScan — Spine & Lumbar Problem Classification
 
 A deep learning-based medical imaging platform for classifying spine X-ray images and lumbar spine MRI scans using transfer learning neural network architectures.
 
-Live Demo
+## Live Demo
 
-Spinal Scan Live: https://spinal-scan.vercel.app/
+**SpinalScan Live: https://spinal-scan.vercel.app/**
 
-Overview
+## Overview
 
 SpinalScan combines Deep Learning, Computer Vision, and Transfer Learning to analyze spinal diagnostic imagery and classify common spine and lumbar conditions with calibrated class-wise confidence scores.
 
 The project integrates two core diagnostic pipelines:
 
-Spine X-Ray Classification
-Lumbar Spine MRI Classification
+- Spine X-Ray Classification
+- Lumbar Spine MRI Classification
 
 Each model processes input medical scans through standardized preprocessing and outputs the predicted spinal condition alongside probability distributions for all target classes.
 
-Core Modules
-Spine X-Ray Classification
+## Core Modules
 
-Powered by MobileNetV2, trained via transfer learning to analyze vertebral X-ray radiographs and classify scans into:
+### Spine X-Ray Classification
+Powered by **MobileNetV2**, trained via transfer learning to analyze vertebral X-ray radiographs and classify scans into:
 
-Normal — Healthy spinal alignment without structural deformity
-Scoliosis — Lateral curvature of the spine
-Spondylolisthesis — Anterior or posterior vertebral displacement
-Lumbar Spine MRI Classification
+- **Normal** — Healthy spinal alignment without structural deformity
+- **Scoliosis** — Lateral curvature of the spine
+- **Spondylolisthesis** — Anterior or posterior vertebral displacement
 
-Powered by EfficientNet, fine-tuned on lumbar magnetic resonance imaging scans to classify conditions into:
+### Lumbar Spine MRI Classification
+Powered by **EfficientNet**, fine-tuned on lumbar magnetic resonance imaging scans to classify conditions into:
 
-Normal — Unremarkable lumbar disc and canal anatomy
-Disc Herniation — Intervertebral disc protrusion or extrusion
-Spinal Stenosis — Narrowing of the spinal canal
-Evaluation & External Inference Engine
+- **Normal** — Unremarkable lumbar disc and canal anatomy
+- **Disc Herniation** — Intervertebral disc protrusion or extrusion
+- **Spinal Stenosis** — Narrowing of the spinal canal
 
+### Evaluation & External Inference Engine
 Evaluates trained classifiers and runs inference on unseen external medical images, generating:
 
-Training and validation accuracy/loss curves
-Confusion matrices and full precision/recall/F1 classification reports
-External scan predictions with formatted percentage confidence scores
-Key Features
-Dual-modality spinal imaging pipeline supporting both X-Ray and MRI scans
-Automated image preprocessing, resizing, normalization, and data augmentation
-Transfer learning using pre-trained MobileNetV2 and EfficientNet backbones
-Comprehensive performance evaluation (accuracy, loss, confusion matrix, classification report)
-External image inference with multi-class confidence scores
-Saved .keras model weights for reproducible inference
-Technologies & Deep Learning Models
-Deep Learning & Frameworks: Python, TensorFlow, Keras
-Transfer Learning Backbones: MobileNetV2 (Spine X-Ray), EfficientNet (Lumbar MRI)
-Data Processing & Evaluation: NumPy, Pandas, Scikit-learn
-Visualization: Matplotlib, Seaborn
-Development Environment: Kaggle Notebook
-Datasets & Diagnostic Classes
+- Training and validation accuracy/loss curves
+- Confusion matrices and full precision/recall/F1 classification reports
+- External scan predictions with formatted percentage confidence scores
 
-The models were developed and validated using medical imaging datasets hosted on Kaggle:
+## Key Features
 
-Spine X-Ray Dataset (The Vertebrae X-ray Images) — Normal, Scoliosis, Spondylolisthesis
-Lumbar Spine MRI Dataset — Normal, Disc Herniation, Spinal Stenosis
+- Dual-modality spinal imaging pipeline supporting both X-Ray and MRI scans
+- Automated image preprocessing, resizing, normalization, and data augmentation
+- Transfer learning using pre-trained **MobileNetV2** and **EfficientNet** backbones
+- Comprehensive performance evaluation (accuracy, loss, confusion matrix, classification report)
+- External image inference with multi-class confidence scores
+- Saved `.keras` model weights for reproducible inference
 
-Note: Raw datasets are not included in this repository. All training and validation workflows were executed within the Kaggle dataset environment.
+## Technologies & Deep Learning Models
 
-Sample Output Summary
-text
+- **Deep Learning & Frameworks:** Python, TensorFlow, Keras
+- **Transfer Learning Backbones:** `MobileNetV2` (Spine X-Ray), `EfficientNet` (Lumbar MRI)
+- **Data Processing & Evaluation:** NumPy, Pandas, Scikit-learn
+- **Visualization:** Matplotlib, Seaborn
+- **Development Environment:** Kaggle Notebook & Vercel
+
+## Datasets & Diagnostic Classes
+
+The models were developed and validated using medical imaging datasets hosted on **Kaggle**:
+
+- **Spine X-Ray Dataset** (*The Vertebrae X-ray Images*) — `Normal`, `Scoliosis`, `Spondylolisthesis`
+- **Lumbar Spine MRI Dataset** — `Normal`, `Disc Herniation`, `Spinal Stenosis`
+
+> *Note: Raw datasets are not included in this repository. All training and validation workflows were executed within the Kaggle dataset environment.*
+
+## Sample Output Summary
+
+```text
 Predicted Condition: Scoliosis
+
 Normal:             2.10%
 Scoliosis:         94.20%
 Spondylolisthesis:  3.70%
-Project Structure
-text
+```
+
+## Project Structure
+
+```text
 SpinalScan/
 ├── spine_xray_classification.ipynb
 ├── lumbar_mri_classification.ipynb
@@ -79,6 +89,8 @@ SpinalScan/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-Disclaimer
+```
+
+## Disclaimer
 
 This project is developed for educational and research purposes only. The predictions generated by the deep learning models should not be considered a medical diagnosis. Clinical interpretation and medical decisions must be performed by qualified healthcare professionals.
